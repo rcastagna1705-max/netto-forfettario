@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { AFFILIATI_ATTIVI } from "@/config/affiliati";
 import Link from "next/link";
 import { Analytics } from "@vercel/analytics/next";
 import { OG_IMAGE, SITO } from "@/config/sito";
@@ -68,8 +69,8 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <footer className="mt-16 border-t border-slate-200 bg-slate-50">
           <div className="mx-auto max-w-4xl space-y-3 px-4 py-8 text-base text-slate-700">
             <p>
-              Stima indicativa, non è consulenza fiscale. Verifica sempre con un commercialista. Alcuni link sono
-              affiliati.
+              Stima indicativa, non è consulenza fiscale. Verifica sempre con un commercialista.
+              {AFFILIATI_ATTIVI && " Alcuni link sono affiliati."}
             </p>
             <ul className="flex flex-wrap gap-4">
               <li><Link href="/come-calcoliamo/" className="underline">Come calcoliamo</Link></li>

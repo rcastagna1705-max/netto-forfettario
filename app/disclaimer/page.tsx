@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { AFFILIATI_ATTIVI } from "@/config/affiliati";
 import { parametriAnno } from "@/config/fiscale";
 import { dataLunga } from "@/lib/format";
 
@@ -34,11 +35,15 @@ export default function Disclaimer() {
         Le norme e i valori cambiano spesso. Pur aggiornando i parametri con cura, non garantiamo che siano completi,
         esatti o aggiornati, e non rispondiamo di decisioni prese sulla base dei risultati.
       </p>
-      <h2>Link affiliati</h2>
-      <p>
-        Alcuni link a servizi di commercialisti online sono affiliati: possiamo ricevere una commissione se acquisti un
-        servizio. I risultati del simulatore non dipendono da questi accordi.
-      </p>
+      {AFFILIATI_ATTIVI && (
+        <>
+          <h2>Link affiliati</h2>
+          <p>
+            Alcuni link a servizi di commercialisti online sono affiliati: possiamo ricevere una commissione se
+            acquisti un servizio. I risultati del simulatore non dipendono da questi accordi.
+          </p>
+        </>
+      )}
     </article>
   );
 }

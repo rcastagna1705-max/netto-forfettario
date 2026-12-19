@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { AFFILIATI_ATTIVI } from "@/config/affiliati";
 import { NEWSLETTER, SITO } from "@/config/sito";
 
 export const metadata: Metadata = {
@@ -40,11 +41,15 @@ export default function Privacy() {
         dal link presente in ogni email.
       </p>
 
-      <h2>Link di affiliazione</h2>
-      <p>
-        Alcuni link portano a siti di terzi e sono affiliati. Cliccandoli lasci questo sito: si applica l&apos;informativa
-        privacy del sito di destinazione.
-      </p>
+      {AFFILIATI_ATTIVI && (
+        <>
+          <h2>Link di affiliazione</h2>
+          <p>
+            Alcuni link portano a siti di terzi e sono affiliati. Cliccandoli lasci questo sito: si applica
+            l&apos;informativa privacy del sito di destinazione.
+          </p>
+        </>
+      )}
 
       <h2>I tuoi diritti</h2>
       <p>

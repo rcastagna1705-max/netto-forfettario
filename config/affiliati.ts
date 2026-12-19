@@ -2,6 +2,13 @@
  * Link di affiliazione (SEGNAPOSTO: URL fittizi da sostituire con quelli reali).
  * Ogni link viene mostrato con rel="sponsored nofollow" e la dicitura "link affiliato".
  */
+/**
+ * Interruttore del riquadro "Vuoi che qualcuno lo faccia per te?".
+ * false = riquadro nascosto e nessun riferimento agli affiliati nel sito.
+ * Mettilo a true dopo aver sostituito gli URL qui sotto con i link affiliati reali.
+ */
+export const MOSTRA_AFFILIATI = false;
+
 export interface Affiliato {
   id: string;
   nome: string;
@@ -37,3 +44,6 @@ export const AFFILIATI: Affiliato[] = [
     url: "https://example.com/affiliato/commercialista-c?ref=nettoforfettario",
   },
 ];
+
+/** true solo se il riquadro è acceso e c'è almeno un affiliato. */
+export const AFFILIATI_ATTIVI = MOSTRA_AFFILIATI && AFFILIATI.length > 0;

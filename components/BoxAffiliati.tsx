@@ -1,6 +1,7 @@
-import { AFFILIATI } from "@/config/affiliati";
+import { AFFILIATI, AFFILIATI_ATTIVI } from "@/config/affiliati";
 
 export function BoxAffiliati() {
+  if (!AFFILIATI_ATTIVI) return null;
   return (
     <section aria-labelledby="titolo-affiliati" className="rounded-2xl bg-slate-50 p-5 sm:p-8">
       <h2 id="titolo-affiliati" className="text-2xl font-bold">

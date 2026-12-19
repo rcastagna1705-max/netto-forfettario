@@ -56,6 +56,6 @@ Apri http://localhost:3000. Per provare la build statica: `npm run build` genera
 
 ## Da completare prima del lancio
 
-- URL reali di affiliazione in `config/affiliati.ts`.
+- URL reali di affiliazione in `config/affiliati.ts`, poi `MOSTRA_AFFILIATI = true` (ora il riquadro è nascosto).
 - Dati del titolare e email in `app/privacy/page.tsx` e `config/sito.ts`.
 - Valori marcati `// DA VERIFICARE` in `config/fiscale-2026.ts`.
