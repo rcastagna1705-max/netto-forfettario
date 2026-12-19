@@ -149,6 +149,9 @@ export const fiscale2026: ParametriFiscali = {
       contributoIvsMinimale: 4_513.92,
       // Fonte: Circolare INPS n. 14/2026: maternità 0,62 €/mese = 7,44 €/anno. Verificato: 2026-12-19
       maternitaAnnua: 7.44,
+      // Fonte: Circolare INPS n. 83/2025, par. 3: per gli artigiani l'aliquota è tutta IVS,
+      // quindi la riduzione del 50% vale sull'intera aliquota. Verificato: 2026-12-19
+      aliquotaNonRiducibileNuoviIscritti: 0,
       // Fonte: Circolare INPS n. 14/2026 (prima fascia 56.224 €). Verificato: 2026-12-19
       primaFascia: 56_224,
       // Fonte: Circolare INPS n. 14/2026, par. 4: massimale 122.295 € per chi è privo di anzianità
@@ -168,6 +171,10 @@ export const fiscale2026: ParametriFiscali = {
       contributoIvsMinimale: 4_604.2,
       // Fonte: Circolare INPS n. 14/2026. Verificato: 2026-12-19
       maternitaAnnua: 7.44,
+      // Fonte: Circolare INPS n. 83/2025, par. 3: l'aliquota aggiuntiva per l'indennizzo di
+      // cessazione attività resta dovuta per intero; vale 0,48% (Circolare INPS n. 14/2026,
+      // art. 1, comma 380, L. 178/2020). Verificato: 2026-12-19
+      aliquotaNonRiducibileNuoviIscritti: 0.0048,
       // Fonte: Circolare INPS n. 14/2026. Verificato: 2026-12-19
       primaFascia: 56_224,
       // Fonte: Circolare INPS n. 14/2026, par. 4 (vedi nota sul massimale artigiani). Verificato: 2026-12-19
@@ -178,6 +185,18 @@ export const fiscale2026: ParametriFiscali = {
     // sull'eccedenza. Il contributo di maternità (7,44 €) resta dovuto per intero: Circolare INPS
     // n. 35 del 19/02/2016, par. 1. Verificato: 2026-12-19
     riduzioneForfettari: 0.35,
+    // Fonte: L. 207/2024, art. 1, comma 186; Circolare INPS n. 83 del 24/04/2025 (par. 2, 3 e 5);
+    // richiamata dalla Circolare INPS n. 14/2026, par. 2. Riduzione del 50% della sola aliquota
+    // IVS, sul minimale e sull'eccedenza, per 36 mesi dalla prima iscrizione ad artigiani o
+    // commercianti avvenuta nel 2025. Su domanda; alternativa alla riduzione del 35%.
+    // Maternità e 0,48% dei commercianti restano pieni. Nel 2026 copre tutto l'anno per ogni
+    // iscritto 2025 (36 mesi da qualsiasi data del 2025 arrivano almeno a dicembre 2027).
+    // Verificato: 2026-12-19
+    riduzioneNuoviIscritti: {
+      percentuale: 0.5,
+      annoIscrizione: 2025,
+      mesi: 36,
+    },
   },
 
   acconti: {

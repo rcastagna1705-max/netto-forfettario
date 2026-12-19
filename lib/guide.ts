@@ -48,7 +48,7 @@ function guida30000(): Guida {
     P,
   );
   const artRid = simula(
-    { incassiAnnui: 30_000, gruppoAteco: "altre", annoDiAttivita: 6, requisitiStartup: false, gestione: "artigiani", riduzione35: true },
+    { incassiAnnui: 30_000, gruppoAteco: "altre", annoDiAttivita: 6, requisitiStartup: false, gestione: "artigiani", riduzione: "forfettari" },
     P,
   );
   const coeffProf = percentuale(g5.coefficiente, 0);

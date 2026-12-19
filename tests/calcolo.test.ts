@@ -82,7 +82,7 @@ describe("Artigiani e commercianti", () => {
         annoDiAttivita: 6,
         requisitiStartup: false,
         gestione: "artigiani",
-        riduzione35: true,
+        riduzione: "forfettari",
       },
       P,
     );
@@ -94,7 +94,7 @@ describe("Artigiani e commercianti", () => {
 
   it("la riduzione del 35% è ignorata per la Gestione Separata", () => {
     const a = simula(base, P);
-    const b = simula({ ...base, riduzione35: true }, P);
+    const b = simula({ ...base, riduzione: "forfettari" }, P);
     expect(b.contributi.totale).toBe(a.contributi.totale);
   });
 
@@ -125,6 +125,64 @@ describe("Artigiani e commercianti", () => {
     expect(r.nettoAnnuo).toBe(-4_521.36);
     expect(r.percentualeAccantonamento).toBeNull();
     expect(r.avvisi.some((a) => a.includes("negativo"))).toBe(true);
+  });
+});
+
+describe("Riduzione del 50% per i nuovi iscritti 2025", () => {
+  const nuovo: InputSimulazione = {
+    incassiAnnui: 40_000,
+    gruppoAteco: "altre",
+    annoDiAttivita: 2,
+    requisitiStartup: true,
+    gestione: "artigiani",
+    riduzione: "nuoviIscritti",
+  };
+
+  it("artigiano: metà dell'aliquota IVS su minimale ed eccedenza, maternità piena", () => {
+    const r = simula(nuovo, P);
+    // reddito 26.800; minimale 4.513,92 − 2.256,96 + 7,44
+    expect(r.contributi.fissi).toBe(2_264.4);
+    expect(r.contributi.variabili).toBe(959.04); // 7.992 × 12%
+    expect(r.contributi.totale).toBe(3_223.44);
+    expect(r.avvisi.some((a) => a.includes("2025"))).toBe(false);
+  });
+
+  it("commerciante: lo 0,48% dell'indennizzo resta pieno", () => {
+    const r = simula({ ...nuovo, gestione: "commercianti" }, P);
+    expect(r.contributi.fissi).toBe(2_354.68); // 4.604,20 − 2.256,96 + 7,44
+    expect(r.contributi.variabili).toBe(997.4); // 7.992 × (12% + 0,48%)
+    expect(r.contributi.totale).toBe(3_352.08);
+  });
+
+  it("commerciante oltre la prima fascia", () => {
+    const r = calcolaContributi(P, 68_800, "commercianti", { riduzione: "nuoviIscritti" });
+    // 37.416 × 12,48% + 12.576 × (25% × 50% + 0,48%)
+    expect(r.variabili).toBe(6_301.88);
+  });
+
+  it("costa meno della riduzione del 35% e non si somma", () => {
+    const r35 = simula({ ...nuovo, riduzione: "forfettari" }, P);
+    const r50 = simula(nuovo, P);
+    expect(r50.contributi.totale).toBeLessThan(r35.contributi.totale);
+  });
+
+  it("ignorata per Gestione Separata e cassa", () => {
+    const a = simula(base, P);
+    const b = simula({ ...base, riduzione: "nuoviIscritti" }, P);
+    expect(b.contributi.totale).toBe(a.contributi.totale);
+  });
+
+  it("avviso se l'anno di attività non corrisponde all'iscrizione nel 2025", () => {
+    const r = simula({ ...nuovo, annoDiAttivita: 1 }, P);
+    expect(r.avvisi.some((a) => a.includes("2025") && a.includes("2° anno"))).toBe(true);
+  });
+
+  it("se il config non la prevede non viene applicata", () => {
+    const senza = { ...P, inps: { ...P.inps, riduzioneNuoviIscritti: undefined } };
+    const r = simula(nuovo, senza);
+    const pieno = simula({ ...nuovo, riduzione: "nessuna" }, P);
+    expect(r.contributi.totale).toBe(pieno.contributi.totale);
+    expect(r.avvisi.some((a) => a.includes("non è prevista"))).toBe(true);
   });
 });
 

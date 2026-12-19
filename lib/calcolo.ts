@@ -16,6 +16,14 @@ import type { IdGruppoAteco, ParametriFiscali } from "@/config/fiscale.types";
 
 export type Gestione = "separata" | "artigiani" | "commercianti" | "cassa";
 
+/**
+ * Riduzione contributiva per artigiani/commercianti (le due sono alternative):
+ * - "forfettari": riduzione dei forfettari (35% nel 2026);
+ * - "nuoviIscritti": riduzione per chi si è iscritto per la prima volta nell'anno indicato
+ *   nel config (50% per gli iscritti 2025).
+ */
+export type Riduzione = "nessuna" | "forfettari" | "nuoviIscritti";
+
 export interface InputSimulazione {
   /** Incassi annui previsti in euro. Ignorato se è presente incassiMensili. */
   incassiAnnui?: number;
@@ -29,8 +37,8 @@ export interface InputSimulazione {
   gestione: Gestione;
   /** Solo per cassa professionale: aliquota come frazione (es. 0.14 = 14%) */
   aliquotaCassa?: number;
-  /** Solo per artigiani/commercianti: riduzione contributiva del 35% */
-  riduzione35?: boolean;
+  /** Solo per artigiani/commercianti: riduzione contributiva scelta (default "nessuna") */
+  riduzione?: Riduzione;
 }
 
 export type StatoSoglia = "ok" | "vicino" | "oltre-accesso" | "oltre-uscita";
@@ -130,7 +138,7 @@ export function calcolaContributi(
   params: ParametriFiscali,
   redditoForfettario: number,
   gestione: Gestione,
-  opzioni: { aliquotaCassa?: number; riduzione35?: boolean } = {},
+  opzioni: { aliquotaCassa?: number; riduzione?: Riduzione } = {},
 ): DettaglioContributi {
   const reddito = Math.max(0, redditoForfettario);
 
@@ -148,10 +156,23 @@ export function calcolaContributi(
     case "artigiani":
     case "commercianti": {
       const g = params.inps[gestione];
-      const fattore = opzioni.riduzione35 ? 1 - params.inps.riduzioneForfettari : 1;
       const base = Math.min(reddito, g.massimale);
       const primaFascia = Math.max(0, Math.min(base, g.primaFascia) - g.minimale);
       const oltreFascia = Math.max(0, base - g.primaFascia);
+      const nuovi = params.inps.riduzioneNuoviIscritti;
+
+      if (opzioni.riduzione === "nuoviIscritti" && nuovi) {
+        // Riduzione solo sulla parte IVS dell'aliquota; la parte non riducibile
+        // (es. 0,48% dei commercianti) e la maternità restano piene.
+        const nr = g.aliquotaNonRiducibileNuoviIscritti;
+        const ridotta = (aliquota: number) => (aliquota - nr) * (1 - nuovi.percentuale) + nr;
+        const scontoMinimale = g.minimale * (g.aliquota - nr) * nuovi.percentuale;
+        const fissi = arrotonda(g.contributoIvsMinimale - scontoMinimale + g.maternitaAnnua);
+        const variabili = arrotonda(primaFascia * ridotta(g.aliquota) + oltreFascia * ridotta(g.aliquotaOltreFascia));
+        return { totale: arrotonda(fissi + variabili), fissi, variabili };
+      }
+
+      const fattore = opzioni.riduzione === "forfettari" ? 1 - params.inps.riduzioneForfettari : 1;
       const eccedenza = primaFascia * g.aliquota + oltreFascia * g.aliquotaOltreFascia;
       const fissi = arrotonda(g.contributoIvsMinimale * fattore + g.maternitaAnnua);
       const variabili = arrotonda(eccedenza * fattore);
@@ -210,11 +231,24 @@ export function simula(input: InputSimulazione, params: ParametriFiscali): Risul
     }
   }
 
-  const contributi = calcolaContributi(params, redditoForfettario, input.gestione, {
-    aliquotaCassa,
-    riduzione35:
-      (input.gestione === "artigiani" || input.gestione === "commercianti") && input.riduzione35 === true,
-  });
+  const speciale = input.gestione === "artigiani" || input.gestione === "commercianti";
+  const nuovi = params.inps.riduzioneNuoviIscritti;
+  let riduzione: Riduzione = speciale ? (input.riduzione ?? "nessuna") : "nessuna";
+  if (riduzione === "nuoviIscritti" && !nuovi) {
+    avvisi.push(`La riduzione per i nuovi iscritti non è prevista per il ${params.anno}: non la applichiamo.`);
+    riduzione = "nessuna";
+  }
+  if (riduzione === "nuoviIscritti" && nuovi) {
+    // Chi si è iscritto nell'anno X è al (anno - X + 1)° anno di attività
+    const annoAtteso = params.anno - nuovi.annoIscrizione + 1;
+    if (Math.floor(input.annoDiAttivita) !== annoAtteso) {
+      avvisi.push(
+        `La riduzione del ${Math.round(nuovi.percentuale * 100)}% spetta solo a chi ha iniziato l'attività nel ${nuovi.annoIscrizione}: nel ${params.anno} è il ${annoAtteso}° anno di attività. Controlla l'anno che hai indicato.`,
+      );
+    }
+  }
+
+  const contributi = calcolaContributi(params, redditoForfettario, input.gestione, { aliquotaCassa, riduzione });
 
   const redditoImponibile = arrotonda(Math.max(0, redditoForfettario - contributi.totale));
   const aliquota = aliquotaImposta(params, input.annoDiAttivita, input.requisitiStartup);

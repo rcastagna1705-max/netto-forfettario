@@ -36,8 +36,13 @@ export interface ParametriGestioneSpeciale {
   minimale: number;
   /** Contributo IVS annuo sul minimale (minimale × aliquota), maternità esclusa */
   contributoIvsMinimale: number;
-  /** Contributo maternità annuo (non soggetto alla riduzione del 35%) */
+  /** Contributo maternità annuo (non soggetto alle riduzioni del 35% e del 50%) */
   maternitaAnnua: number;
+  /**
+   * Parte dell'aliquota che non è IVS e resta dovuta per intero con la riduzione del 50%
+   * per i nuovi iscritti (es. 0,48% per l'indennizzo dei commercianti). 0 se non c'è.
+   */
+  aliquotaNonRiducibileNuoviIscritti: number;
   /** Limite della prima fascia di retribuzione pensionabile */
   primaFascia: number;
   /** Massimale di reddito imponibile */
@@ -88,6 +93,21 @@ export interface ParametriFiscali {
     commercianti: ParametriGestioneSpeciale;
     /** Riduzione contributiva opzionale per artigiani/commercianti forfettari */
     riduzioneForfettari: number;
+    /**
+     * Riduzione per chi si è iscritto per la prima volta ad artigiani/commercianti in un dato anno,
+     * per un certo numero di mesi dall'iscrizione. Alternativa alla riduzione dei forfettari.
+     * Ometterla nel file dell'anno in cui non è più applicabile. Il calcolo la applica
+     * all'intero anno: se l'anno è coperto solo in parte (es. 2028 per gli iscritti 2025),
+     * serve gestire i mesi prima di lasciarla nel config.
+     */
+    riduzioneNuoviIscritti?: {
+      /** Quota di riduzione dell'aliquota IVS (0.5 = 50%) */
+      percentuale: number;
+      /** Anno in cui deve avvenire la prima iscrizione */
+      annoIscrizione: number;
+      /** Durata in mesi dalla data di iscrizione */
+      mesi: number;
+    };
   };
 
   acconti: {

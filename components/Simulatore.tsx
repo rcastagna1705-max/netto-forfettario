@@ -3,7 +3,14 @@
 import { useId, useMemo, useState } from "react";
 import type { IdGruppoAteco } from "@/config/fiscale.types";
 import { parametriAnno } from "@/config/fiscale";
-import { calcolaScadenze, quantoAccantonare, simula, type Gestione, type InputSimulazione } from "@/lib/calcolo";
+import {
+  calcolaScadenze,
+  quantoAccantonare,
+  simula,
+  type Gestione,
+  type InputSimulazione,
+  type Riduzione,
+} from "@/lib/calcolo";
 import { euro, leggiImporto, percentuale } from "@/lib/format";
 import { Tooltip } from "./Tooltip";
 import { GraficoTorta } from "./GraficoTorta";
@@ -26,7 +33,7 @@ export interface StatoSimulatore {
   requisiti: boolean;
   gestione: Gestione;
   aliquotaCassa: string;
-  riduzione35: boolean;
+  riduzione: Riduzione;
 }
 
 export const STATO_INIZIALE: StatoSimulatore = {
@@ -38,7 +45,7 @@ export const STATO_INIZIALE: StatoSimulatore = {
   requisiti: true,
   gestione: "separata",
   aliquotaCassa: "14",
-  riduzione35: false,
+  riduzione: "nessuna",
 };
 
 const GESTIONI: { id: Gestione; nome: string }[] = [
@@ -46,6 +53,27 @@ const GESTIONI: { id: Gestione; nome: string }[] = [
   { id: "artigiani", nome: "INPS Artigiani" },
   { id: "commercianti", nome: "INPS Commercianti" },
   { id: "cassa", nome: "Cassa professionale (es. Inarcassa, ENPAP…)" },
+];
+
+const NUOVI = P.inps.riduzioneNuoviIscritti;
+
+const OPZIONI_RIDUZIONE: { id: Riduzione; nome: string; aiuto?: string }[] = [
+  { id: "nessuna", nome: "Nessuna riduzione" },
+  {
+    id: "forfettari",
+    nome: `Riduzione del ${percentuale(P.inps.riduzioneForfettari, 0)} per i forfettari`,
+    aiuto:
+      "Riservata agli artigiani e commercianti forfettari, su domanda all'INPS (entro il 28 febbraio se sei già in attività). Paghi meno contributi ma maturi anche meno pensione.",
+  },
+  ...(NUOVI
+    ? [
+        {
+          id: "nuoviIscritti" as const,
+          nome: `Riduzione del ${percentuale(NUOVI.percentuale, 0)} per chi ha iniziato nel ${NUOVI.annoIscrizione}`,
+          aiuto: `Solo se hai avviato l'attività e ti sei iscritto per la prima volta ad artigiani o commercianti nel ${NUOVI.annoIscrizione}. Dura ${NUOVI.mesi} mesi dall'iscrizione, su domanda all'INPS, e non si somma all'altra riduzione. Dimezza i contributi pensionistici; maternità e, per i commercianti, lo ${percentuale(P.inps.commercianti.aliquotaNonRiducibileNuoviIscritti)} per l'indennizzo restano pieni. Con contributi più bassi ti vengono accreditati meno mesi di pensione.`,
+        },
+      ]
+    : []),
 ];
 
 function versoInput(s: StatoSimulatore): InputSimulazione {
@@ -57,7 +85,7 @@ function versoInput(s: StatoSimulatore): InputSimulazione {
     requisitiStartup: s.requisiti,
     gestione: s.gestione,
     aliquotaCassa: leggiImporto(s.aliquotaCassa) / 100,
-    riduzione35: s.riduzione35,
+    riduzione: s.riduzione,
   };
 }
 
@@ -352,22 +380,28 @@ export function Simulatore({
             </div>
           )}
           {speciale && (
-            <div className="mt-3 flex items-start gap-3">
-              <input
-                id={`${id}-rid`}
-                type="checkbox"
-                className="mt-1 h-6 w-6 shrink-0"
-                checked={s.riduzione35}
-                onChange={(e) => set("riduzione35", e.target.checked)}
-              />
-              <label htmlFor={`${id}-rid`} className="flex flex-wrap items-center text-lg">
-                Applico la riduzione contributiva del 35%
-                <Tooltip etichetta="riduzione del 35%">
-                  Riservata agli artigiani e commercianti forfettari, su domanda all&apos;INPS (entro il 28 febbraio se
-                  sei già in attività). Paghi meno contributi ma maturi anche meno pensione.
-                </Tooltip>
-              </label>
-            </div>
+            <fieldset className="mt-3">
+              <legend className="text-lg font-semibold">Riduzione dei contributi</legend>
+              <div className="mt-1 space-y-2">
+                {OPZIONI_RIDUZIONE.map((o) => (
+                  <div key={o.id} className="flex items-start gap-3">
+                    <input
+                      id={`${id}-rid-${o.id}`}
+                      type="radio"
+                      name={`${id}-riduzione`}
+                      value={o.id}
+                      className="mt-1 h-6 w-6 shrink-0"
+                      checked={s.riduzione === o.id}
+                      onChange={() => set("riduzione", o.id)}
+                    />
+                    <label htmlFor={`${id}-rid-${o.id}`} className="flex flex-wrap items-center text-lg">
+                      {o.nome}
+                      {o.aiuto && <Tooltip etichetta={o.nome}>{o.aiuto}</Tooltip>}
+                    </label>
+                  </div>
+                ))}
+              </div>
+            </fieldset>
           )}
         </div>
 

@@ -5,6 +5,7 @@ import { dataLunga, euroCent, percentuale } from "@/lib/format";
 const P = parametriAnno();
 const A = P.inps.artigiani;
 const C = P.inps.commercianti;
+const N = P.inps.riduzioneNuoviIscritti;
 
 export const metadata: Metadata = {
   title: "Come calcoliamo",
@@ -92,6 +93,17 @@ export default function ComeCalcoliamo() {
           Riduzione facoltativa del {percentuale(P.inps.riduzioneForfettari, 0)} per i forfettari, su domanda. La
           applichiamo alla parte IVS, non al contributo di maternità.
         </li>
+        {N && (
+          <li>
+            In alternativa, riduzione del {percentuale(N.percentuale, 0)} per chi si è iscritto per la prima volta ad
+            artigiani o commercianti nel {N.annoIscrizione}, per {N.mesi} mesi dall&apos;iscrizione, su domanda. Vale
+            solo sull&apos;aliquota pensionistica (IVS), sia sul minimale sia sull&apos;eccedenza: restano pieni il
+            contributo di maternità e, per i commercianti, lo {percentuale(C.aliquotaNonRiducibileNuoviIscritti)} per
+            l&apos;indennizzo di cessazione attività. Nel {P.anno} la applichiamo a tutto l&apos;anno, perché i{" "}
+            {N.mesi} mesi lo coprono per chiunque si sia iscritto nel {N.annoIscrizione}. Non verifichiamo il limite
+            degli aiuti de minimis.
+          </li>
+        )}
       </ul>
       <h3>Cassa professionale</h3>
       <p>
@@ -184,6 +196,10 @@ export default function ComeCalcoliamo() {
           acconti) e Fascicolo 2 (acconti dei contributi INPS).
         </li>
         <li>Circolare INPS n. 35 del 19 febbraio 2016 (riduzione del 35% e contributo di maternità).</li>
+        <li>
+          Art. 1, comma 186, L. 207/2024 e Circolare INPS n. 83 del 24 aprile 2025 (riduzione del 50% per i nuovi
+          iscritti 2025).
+        </li>
       </ul>
       <p className="rounded-lg border-2 border-amber-700 bg-amber-50 p-4 text-amber-950">
         Stima indicativa, non è consulenza fiscale. Verifica sempre con un commercialista.
