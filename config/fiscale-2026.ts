@@ -28,13 +28,14 @@ export const fiscale2026: ParametriFiscali = {
    * Verificato: 2026-12-19
    *
    * RICLASSIFICAZIONE ATECO 2025: dal 1° gennaio 2025 è in vigore la classificazione ATECO 2025.
-   * Secondo l'art. 1 del D.Lgs. 81/2025, finché non saranno approvati nuovi coefficienti,
-   * si continua ad applicare la percentuale dell'Allegato 4 corrispondente al codice
-   * ATECO 2007 dell'attività effettivamente esercitata. I gruppi qui sotto sono quindi
-   * espressi in codici ATECO 2007: chi ha un codice ATECO 2025 deve risalire al codice 2007
-   * corrispondente (tabella di raccordo ISTAT).
-   * // DA VERIFICARE: la regola transitoria del D.Lgs. 81/2025 è stata letta su fonte secondaria
-   * // (pmi.it, consultato il 2026-12-19), non sul testo in Gazzetta Ufficiale.
+   * Fonte: D.Lgs. 12 giugno 2025, n. 81, art. 1 (testo in vigore dal 13/6/2025 al 31/12/2026,
+   * Normattiva): fino all'approvazione dei nuovi coefficienti basati su ATECO 2025, il reddito si
+   * determina con il coefficiente dell'Allegato 4 "individuato sulla base del codice corrispondente
+   * all'attività esercitata secondo la classificazione ATECO 2007". Verificato: 2026-12-19
+   * I gruppi qui sotto sono quindi espressi in codici ATECO 2007: chi ha un codice ATECO 2025
+   * deve risalire al codice 2007 corrispondente (tabella di raccordo ISTAT).
+   * Le istruzioni Redditi PF 2026 (quadro LM, righi LM22-LM27) chiedono infatti i codici ATECO 2007.
+   * Per il 2027: l'art. 1 è abrogato dal D.Lgs. 117/2026 (testo unico), controllare la nuova norma.
    */
   gruppiAteco: [
     {
@@ -117,9 +118,9 @@ export const fiscale2026: ParametriFiscali = {
     // Fonte: L. 190/2014, art. 1, comma 71 (mod. L. 197/2022): uscita immediata, IVA
     // dall'operazione che fa superare la soglia. Verificato: 2026-12-19
     ricaviUscitaImmediata: 100_000,
-    // Fonte: L. 190/2014, art. 1, comma 57, lett. d-ter; soglia di 35.000 € prorogata per il 2026
-    // dall'art. 1, comma 27, L. 199/2025 (Legge di Bilancio 2026). Verificato: 2026-12-19
-    // (letta su fonte secondaria pmi.it che cita la norma)
+    // Fonte: L. 190/2014, art. 1, comma 57, lett. d-ter; soglia di 35.000 € fissata per il 2025
+    // dall'art. 1, comma 12, L. 207/2024 ed estesa al 2026 dall'art. 1, comma 27, L. 199/2025
+    // (testo della Gazzetta Ufficiale: «l'anno 2025» → «gli anni 2025 e 2026»). Verificato: 2026-12-19
     redditoLavoroDipendente: 35_000,
     // Fonte: L. 190/2014, art. 1, comma 54, lett. b. Verificato: 2026-12-19
     speseLavoroDipendente: 20_000,
@@ -150,10 +151,10 @@ export const fiscale2026: ParametriFiscali = {
       maternitaAnnua: 7.44,
       // Fonte: Circolare INPS n. 14/2026 (prima fascia 56.224 €). Verificato: 2026-12-19
       primaFascia: 56_224,
-      // Fonte: Circolare INPS n. 14/2026, massimale per chi ha iniziato a versare dal 1996
-      // (122.295 €). Chi ha anzianità contributiva prima del 1996 ha un massimale più basso.
-      // DA VERIFICARE: valore letto sulla circolare GS n. 8/2026, non nel testo della circ. 14/2026.
-      // Irrilevante per i forfettari sotto i 100.000 € di incassi.
+      // Fonte: Circolare INPS n. 14/2026, par. 4: massimale 122.295 € per chi è privo di anzianità
+      // contributiva al 31/12/1995. Chi ha anzianità prima del 1996 ha un massimale di 93.707 €
+      // (56.224 + 37.483): non gestito nella v1. Irrilevante sotto i 100.000 € di incassi.
+      // Verificato: 2026-12-19
       massimale: 122_295,
     },
     commercianti: {
@@ -169,13 +170,13 @@ export const fiscale2026: ParametriFiscali = {
       maternitaAnnua: 7.44,
       // Fonte: Circolare INPS n. 14/2026. Verificato: 2026-12-19
       primaFascia: 56_224,
-      // DA VERIFICARE: vedi nota sul massimale artigiani.
+      // Fonte: Circolare INPS n. 14/2026, par. 4 (vedi nota sul massimale artigiani). Verificato: 2026-12-19
       massimale: 122_295,
     },
-    // Fonte: L. 190/2014, art. 1, comma 77; Circolare INPS n. 14/2026. Riduzione del 35% su
-    // richiesta (domanda entro il 28 febbraio per chi è già in attività). Verificato: 2026-12-19
-    // DA VERIFICARE: che la riduzione non si applichi al contributo di maternità
-    // (qui la applichiamo solo alla quota IVS).
+    // Fonte: L. 190/2014, art. 1, comma 77; Circolare INPS n. 14/2026, par. 8. Riduzione del 35%
+    // su richiesta (domanda entro il 28 febbraio per chi è già in attività), sia sul minimale sia
+    // sull'eccedenza. Il contributo di maternità (7,44 €) resta dovuto per intero: Circolare INPS
+    // n. 35 del 19/02/2016, par. 1. Verificato: 2026-12-19
     riduzioneForfettari: 0.35,
   },
 
@@ -187,26 +188,26 @@ export const fiscale2026: ParametriFiscali = {
       percentualeTotale: 1,
       quotaPrimaRata: 0.5,
       quotaSecondaRata: 0.5,
-      // Fonte: istruzioni modello Redditi PF, quadro LM (rigo LM42): acconto non dovuto se
-      // l'imposta non supera 51,65 €. Verificato: 2026-12-19 (su fonte secondaria fisco7.it)
-      // DA VERIFICARE sul testo delle istruzioni ufficiali Redditi PF 2026.
-      sogliaNonDovuto: 51.65,
-      // Fonte: per i soggetti con rate al 50% la prima rata non è dovuta se inferiore a
-      // 103,29 €, quindi acconto in unica rata a novembre sotto 206,58 €.
-      // DA VERIFICARE sul testo delle istruzioni ufficiali Redditi PF 2026.
-      sogliaRataUnica: 206.58,
+      // Fonte: Istruzioni Redditi PF 2026, Fascicolo 1, rigo RN61 (regole generali degli acconti):
+      // l'acconto non è dovuto se l'imposta è inferiore a 52 €. Verificato: 2026-12-19
+      sogliaMinimaDovuto: 52,
+      // Fonte: Istruzioni Redditi PF 2026, Fascicolo 1, rigo RN61: si paga in un'unica soluzione
+      // (a novembre) se la prima rata non supera 103,00 €. Con rate al 50% significa un acconto
+      // totale fino a 206 €. Verificato: 2026-12-19
+      primaRataMinima: 103,
     },
     gestioneSeparata: {
-      // Fonte: prassi INPS consolidata (acconto 80% dei contributi dell'anno precedente,
-      // in due rate del 40%). DA VERIFICARE su circolare INPS 2026 (letto su Il Sole 24 Ore,
-      // Esperto Risponde).
+      // Fonte: Istruzioni Redditi PF 2026, Fascicolo 2, Appendice "INPS - Modalità di calcolo degli
+      // acconti", punto 2: due acconti di pari importo, in totale le aliquote 2026 applicate
+      // all'80% del reddito dell'anno precedente. Verificato: 2026-12-19
       percentualeTotale: 0.8,
       quotaPrimaRata: 0.5,
       quotaSecondaRata: 0.5,
     },
     eccedenzaMinimale: {
-      // DA VERIFICARE: acconto pari al 100% dei contributi sull'eccedenza dell'anno precedente,
-      // in due rate del 50% (stesse scadenze delle imposte, Circolare INPS n. 62/2026).
+      // Fonte: Istruzioni Redditi PF 2026, Fascicolo 2, Appendice "INPS - Modalità di calcolo degli
+      // acconti", punto 1: due acconti di pari importo, calcolati sul reddito eccedente il minimale
+      // dell'anno precedente con minimali e aliquote dell'anno. Verificato: 2026-12-19
       percentualeTotale: 1,
       quotaPrimaRata: 0.5,
       quotaSecondaRata: 0.5,
@@ -219,13 +220,15 @@ export const fiscale2026: ParametriFiscali = {
     primoAcconto: "2026-06-30",
     // Fonte: Circolare INPS n. 62/2026: 2° acconto 2026 entro il 30 novembre 2026. Verificato: 2026-12-19
     secondoAcconto: "2026-11-30",
-    // DA VERIFICARE: termine ordinario (30 giugno) per il saldo 2026; possibili proroghe.
+    // Fonte: art. 17, comma 1, D.P.R. 435/2001 (saldo e 1° acconto entro il 30 giugno; richiamato
+    // nelle Istruzioni Redditi PF 2026, Fascicolo 1). Il 30/06/2027 è mercoledì. Verificato:
+    // 2026-12-19. Salvo proroghe disposte nel 2027.
     saldoAnnoSuccessivo: "2027-06-30",
-    // DA VERIFICARE: termine ordinario (30 novembre) per il 2° acconto 2027.
+    // Fonte: Istruzioni Redditi PF 2026, Fascicolo 1 (2° acconto entro il 30 novembre). Il 30/11/2027
+    // è martedì. Verificato: 2026-12-19. Salvo proroghe.
     secondoAccontoAnnoSuccessivo: "2027-11-30",
-    // Rate dei contributi fissi sul minimale. Il 16 maggio 2026 era sabato, quindi 18 maggio
-    // (fonte: fiscoetasse.com su Circolare INPS n. 14/2026).
-    // DA VERIFICARE: 20 agosto 2026, 16 novembre 2026, 16 febbraio 2027 (scadenze ordinarie).
+    // Fonte: Circolare INPS n. 14/2026, par. 9: quattro rate dei contributi sul minimale il
+    // 18 maggio 2026, 20 agosto 2026, 16 novembre 2026 e 16 febbraio 2027. Verificato: 2026-12-19
     rateMinimale: ["2026-05-18", "2026-08-20", "2026-11-16", "2027-02-16"],
   },
 };

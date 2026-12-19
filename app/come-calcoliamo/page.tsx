@@ -104,13 +104,14 @@ export default function ComeCalcoliamo() {
         <li>
           Imposta sostitutiva: acconto pari al {percentuale(P.acconti.imposta.percentualeTotale, 0)} dell&apos;imposta
           dell&apos;anno precedente (metodo storico), in due rate del{" "}
-          {percentuale(P.acconti.imposta.quotaPrimaRata, 0)}. Non dovuto se l&apos;imposta non supera{" "}
-          {euroCent(P.acconti.imposta.sogliaNonDovuto)}; in un&apos;unica rata a novembre se l&apos;acconto è sotto{" "}
-          {euroCent(P.acconti.imposta.sogliaRataUnica)}.
+          {percentuale(P.acconti.imposta.quotaPrimaRata, 0)}. Non dovuto se l&apos;imposta è inferiore a{" "}
+          {euroCent(P.acconti.imposta.sogliaMinimaDovuto)}; in un&apos;unica rata a novembre se la prima rata non
+          supera {euroCent(P.acconti.imposta.primaRataMinima)}.
         </li>
         <li>
-          Gestione Separata: acconto del {percentuale(P.acconti.gestioneSeparata.percentualeTotale, 0)} dei contributi
-          dell&apos;anno precedente, in due rate uguali.
+          Gestione Separata: acconto calcolato sull&apos;
+          {percentuale(P.acconti.gestioneSeparata.percentualeTotale, 0)} del reddito dell&apos;anno precedente, in
+          due rate uguali.
         </li>
         <li>
           Artigiani e commercianti: contributi fissi in quattro rate (
@@ -178,6 +179,11 @@ export default function ComeCalcoliamo() {
           (scadenze dei versamenti).
         </li>
         <li>Art. 58 D.L. 124/2019 e Risoluzione Agenzia delle Entrate n. 93/E del 12 novembre 2019 (acconti al 50%).</li>
+        <li>
+          Istruzioni modello Redditi PF 2026 dell&apos;Agenzia delle Entrate: Fascicolo 1 (termini e soglie degli
+          acconti) e Fascicolo 2 (acconti dei contributi INPS).
+        </li>
+        <li>Circolare INPS n. 35 del 19 febbraio 2016 (riduzione del 35% e contributo di maternità).</li>
       </ul>
       <p className="rounded-lg border-2 border-amber-700 bg-amber-50 p-4 text-amber-950">
         Stima indicativa, non è consulenza fiscale. Verifica sempre con un commercialista.

@@ -296,10 +296,10 @@ export function rateAccontoImposta(
   imposta: number,
 ): { prima: number; seconda: number } {
   const r = params.acconti.imposta;
-  if (imposta <= r.sogliaNonDovuto) return { prima: 0, seconda: 0 };
-  const totale = imposta * r.percentualeTotale;
-  if (totale < r.sogliaRataUnica) return { prima: 0, seconda: arrotonda(totale) };
+  if (imposta < r.sogliaMinimaDovuto) return { prima: 0, seconda: 0 };
+  const totale = arrotonda(imposta * r.percentualeTotale);
   const prima = arrotonda(totale * r.quotaPrimaRata);
+  if (prima <= r.primaRataMinima) return { prima: 0, seconda: totale };
   return { prima, seconda: arrotonda(totale - prima) };
 }
 

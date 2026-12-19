@@ -92,10 +92,10 @@ export interface ParametriFiscali {
 
   acconti: {
     imposta: RegoleAcconto & {
-      /** Sotto o uguale a questo importo di imposta l'acconto non è dovuto */
-      sogliaNonDovuto: number;
-      /** Sotto questo importo di acconto si paga in un'unica rata a novembre */
-      sogliaRataUnica: number;
+      /** L'acconto è dovuto solo se l'imposta è pari o superiore a questo importo */
+      sogliaMinimaDovuto: number;
+      /** Se la prima rata non supera questo importo, l'acconto si paga in un'unica rata a novembre */
+      primaRataMinima: number;
     };
     gestioneSeparata: RegoleAcconto;
     /** Contributi sul reddito eccedente il minimale (artigiani/commercianti) */

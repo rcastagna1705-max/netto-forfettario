@@ -199,9 +199,13 @@ describe("Input non validi e inserimento mensile", () => {
 });
 
 describe("Acconti e scadenze", () => {
-  it("soglie dell'acconto d'imposta", () => {
+  it("soglie dell'acconto d'imposta (Istruzioni Redditi PF 2026)", () => {
     expect(rateAccontoImposta(P, 50)).toEqual({ prima: 0, seconda: 0 });
+    expect(rateAccontoImposta(P, 51.99)).toEqual({ prima: 0, seconda: 0 }); // sotto 52 € non dovuto
+    expect(rateAccontoImposta(P, 52)).toEqual({ prima: 0, seconda: 52 }); // dovuto, rata unica
     expect(rateAccontoImposta(P, 150)).toEqual({ prima: 0, seconda: 150 });
+    expect(rateAccontoImposta(P, 206)).toEqual({ prima: 0, seconda: 206 }); // prima rata 103 €: unica
+    expect(rateAccontoImposta(P, 208)).toEqual({ prima: 104, seconda: 104 }); // prima rata oltre 103 €
     expect(rateAccontoImposta(P, 1_000)).toEqual({ prima: 500, seconda: 500 });
   });
 
