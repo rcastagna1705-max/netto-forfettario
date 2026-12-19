@@ -8,6 +8,9 @@ export const SITO = {
   emailContatto: "privacy@example.com", // SEGNAPOSTO
 };
 
+/** Immagine Open Graph statica (public/og.png, 1200×630). */
+export const OG_IMAGE = { url: "/og.png", width: 1200, height: 630, alt: "Quanto mi resta netto? Simulatore per partite IVA forfettarie" };
+
 /**
  * Newsletter "avvisi scadenze": SEGNAPOSTO per Brevo o Mailchimp.
  * - Brevo: crea un modulo di iscrizione, copia l'URL "action" del form HTML

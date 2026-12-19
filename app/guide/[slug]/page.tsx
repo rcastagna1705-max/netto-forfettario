@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { Simulatore } from "@/components/Simulatore";
 import { GUIDE, trovaGuida } from "@/lib/guide";
 import { dataLunga } from "@/lib/format";
-import { SITO } from "@/config/sito";
+import { OG_IMAGE, SITO } from "@/config/sito";
 
 export const dynamicParams = false;
 
@@ -20,7 +20,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     title: g.titolo,
     description: g.descrizione,
     alternates: { canonical: url },
-    openGraph: { type: "article", title: g.titolo, description: g.descrizione, url, publishedTime: g.pubblicata, modifiedTime: g.aggiornata },
+    openGraph: { type: "article", title: g.titolo, description: g.descrizione, url, publishedTime: g.pubblicata, modifiedTime: g.aggiornata, images: [OG_IMAGE] },
   };
 }
 

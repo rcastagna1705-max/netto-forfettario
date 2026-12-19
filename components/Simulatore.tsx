@@ -100,6 +100,12 @@ export function Simulatore({
         <p aria-live="polite" className="sr-only">
           Netto annuo {euro(r.nettoAnnuo)}. Accantona il {percentualeTesto} di ogni fattura.
         </p>
+        {!r.risultatoAffidabile && (
+          <div role="alert" className="mb-6 rounded-xl border-2 border-white bg-red-700 p-4 text-lg text-white">
+            <strong>Oltre {euro(P.soglie.ricaviUscitaImmediata)} esci subito dal forfettario.</strong> Dalla fattura
+            che supera la soglia si applica l&apos;IVA e il regime ordinario: i numeri qui sotto sono solo indicativi.
+          </div>
+        )}
         <div className="grid gap-6 md:grid-cols-2">
           <div className="rounded-xl bg-yellow-300 p-5 text-slate-950">
             <p className="flex items-center text-lg font-semibold">

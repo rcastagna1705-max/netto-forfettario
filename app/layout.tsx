@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import Link from "next/link";
 import { Analytics } from "@vercel/analytics/next";
-import { SITO } from "@/config/sito";
+import { OG_IMAGE, SITO } from "@/config/sito";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -18,8 +18,9 @@ export const metadata: Metadata = {
     title: SITO.nome,
     description: SITO.descrizione,
     url: "/",
+    images: [OG_IMAGE],
   },
-  twitter: { card: "summary_large_image", title: SITO.nome, description: SITO.descrizione },
+  twitter: { card: "summary_large_image", title: SITO.nome, description: SITO.descrizione, images: [OG_IMAGE.url] },
   alternates: { canonical: "/" },
 };
 

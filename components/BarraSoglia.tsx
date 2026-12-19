@@ -55,7 +55,7 @@ export function BarraSoglia({ soglia, incassi }: { soglia: InfoSoglia; incassi: 
         </p>
       )}
       {soglia.stato === "oltre-uscita" && (
-        <div role="alert" className="mt-3 rounded-lg border-2 border-red-800 bg-red-700 p-4 text-base text-white">
+        <div className="mt-3 rounded-lg border-2 border-red-800 bg-red-700 p-4 text-base text-white">
           <p className="text-lg font-bold">Attenzione: oltre {euro(soglia.sogliaUscita)} esci subito dal forfettario.</p>
           <p className="mt-1">
             L&apos;uscita è immediata nell&apos;anno: devi applicare l&apos;IVA dalla fattura che fa superare la soglia
