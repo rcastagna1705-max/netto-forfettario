@@ -4,7 +4,7 @@ export const SITO = {
   descrizione:
     "Simulatore gratuito per partite IVA in regime forfettario: tasse, contributi INPS, netto e quanto accantonare per ogni fattura.",
   // Imposta NEXT_PUBLIC_SITE_URL su Vercel con il dominio definitivo.
-  url: (process.env.NEXT_PUBLIC_SITE_URL ?? "https://quanto-mi-resta-netto.vercel.app").replace(/\/$/, ""),
+  url: (process.env.NEXT_PUBLIC_SITE_URL ?? "https://netto-forfettario.vercel.app").replace(/\/$/, ""),
   emailContatto: "privacy@example.com", // SEGNAPOSTO
 };
 
